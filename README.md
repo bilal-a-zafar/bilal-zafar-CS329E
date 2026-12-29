@@ -2,6 +2,8 @@
 
 LDA topic modeling on 67,679 Steam game reviews, testing whether thematic content differs systematically by review sentiment. Topic assignment and sentiment are strongly dependent (χ² = 6,615.43, p < 0.001). Purchase-value themes are overrepresented in negative reviews; narrative and quality themes are overrepresented in positive reviews.
 
+![Topic share by review sentiment](figures/topic_by_sentiment.png)
+
 ---
 
 ## Research question
@@ -24,7 +26,7 @@ The second question determines whether unsupervised topic modeling recovers stru
 | Analytic sample | 67,679 reviews (49.2% positive, 50.8% negative) |
 | Unit of observation | One review |
 
-Class balancing was deliberate design decision due to unbalanced samples producing a substantially weaker chi-square statistic; the balanced specification is reported throughout.
+Class balancing was a deliberate design decision due to unbalanced samples producing a substantially weaker chi-square statistic; the balanced specification is reported throughout.
 
 
 ---
@@ -42,6 +44,8 @@ Dictionary filtered from 87,564 to 12,924 terms (`no_below=10`, `no_above=0.4`),
 ### Model selection
 
 LDA (`gensim.LdaModel`, `alpha='auto'`, `eta='auto'`, 15 passes). Topic count selected by c_v coherence across K ∈ {8, 10, 12, 15, 18}:
+
+![Coherence by number of topics](figures/coherence_by_k.png)
 
 | K | Coherence |
 |---|-----------|
@@ -63,14 +67,14 @@ Coherence (c_v) 0.4720; perplexity −7.8572. Topic-sentiment dependence tested 
 
 | # | Label | Highest-probability terms |
 |---|-------|--------------------------|
-| 0 | Vague & Mixed | thing, find, point, first, end |
-| 1 | Open World RPGs | fallout, skyrim, far_cry, night, song |
+| 0 | Vague & Mixed | thing, find, youre, point, first, end |
+| 1 | Open World RPGs | fallout, night, child, song, skyrim, far_cry |
 | 2 | Technical Issues & Bugs | work, run, issue, bug, fix, fps, crash |
 | 3 | Strategy & Building | battle, ship, unit, building, space, city |
 | 4 | Action & Combat | level, enemy, weapon, mission, kill, gun |
-| 5 | Value & Purchase Decision | play, dont, fun, buy, cant, people |
+| 5 | Value & Purchase Decision | play, dont, fun, good, buy, cant, people |
 | 6 | Multiplayer & Online | player, mode, multiplayer, friend, server, team |
-| 7 | Story & Overall Quality | — |
+| 7 | Story & Overall Quality | great, story, gameplay, good, best, character, graphic |
 
 ---
 
@@ -132,6 +136,8 @@ jupyter notebook bilalzafar_NLP_FINAL_TERM_PROJECT.ipynb
 ```
 
 NLTK corpora (`stopwords`, `punkt`, `wordnet`) download in-notebook. Full replication requires the Kaggle dataset above, balanced 50/50 by recommendation prior to execution. Random state fixed at 42.
+
+Figures are regenerated with `python make_figure.py`.
 
 ---
 
